@@ -87,6 +87,13 @@ This starts:
 curl http://localhost:4000/health
 ```
 
+**Note:** If accessing from a different machine, replace `localhost` with the server's IP address:
+
+- Frontend: `http://<server-ip>:8081`
+- API: `http://<server-ip>:4000`
+
+Example: `http://192.168.1.100:8081`
+
 ## Services
 
 | Service    | Purpose         | Port | Internal |
