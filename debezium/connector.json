@@ -1,0 +1,17 @@
+{
+  "name": "mysql-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "database.hostname": "mysql",
+    "database.port": "3306",
+    "database.user": "root",
+    "database.password": "password",
+    "database.server.id": "184054",
+    "topic.prefix": "sre_mysql",
+    "database.include.list": "appdb",
+    "table.include.list": "appdb.items,appdb.users,appdb.user_tokens",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:29092",
+    "schema.history.internal.kafka.topic": "schema-changes.appdb",
+    "include.schema.changes": "false"
+  }
+}
