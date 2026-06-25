@@ -10,4 +10,4 @@ docker pull confluentinc/cp-kafka:7.6.1
 docker pull debezium/connect:2.6
 docker pull curlimages/curl:8.8.0
 
-echo "✅ All images pulled successfully!"
+echo "All images pulled successfully!"
