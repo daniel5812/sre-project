@@ -3,8 +3,8 @@ services:
     image: mysql:8.0
     container_name: sre-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: appdb
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     ports:
       - "3306:3306"
     volumes:
@@ -16,7 +16,7 @@ services:
       - --binlog-format=ROW
       - --binlog-row-image=FULL
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppassword"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -28,9 +28,9 @@ services:
       PORT: 3000
       DB_HOST: mysql
       DB_USER: root
-      DB_PASSWORD: password
-      DB_NAME: appdb
-      JWT_SECRET: dev-secret
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
+      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "4000:3000"
     depends_on:

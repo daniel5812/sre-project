@@ -9,7 +9,6 @@ export async function login(req, res) {
   const { email, password } = req.body;
   const ip = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
 
-  // 1. Validate input
   if (!email || !password) {
     logger.warn(JSON.stringify({
       timestamp: new Date().toISOString(),
@@ -24,7 +23,6 @@ export async function login(req, res) {
   }
 
   try {
-    // 2. Find user by email
     const [rows] = await db.execute(
       'SELECT id, email, password FROM users WHERE email = ?',
       [email]
@@ -32,7 +30,6 @@ export async function login(req, res) {
 
     const user = rows[0];
 
-    // 3. Validate credentials
     if (!user || user.password !== password) {
       logger.warn(JSON.stringify({
         timestamp: new Date().toISOString(),
@@ -47,7 +44,6 @@ export async function login(req, res) {
       });
     }
 
-    // 4. Create JWT token
     const token = jwt.sign(
       {
         userId: user.id,
@@ -59,13 +55,11 @@ export async function login(req, res) {
       }
     );
 
-    // 5. Store token in database
     await db.execute(
       'INSERT INTO user_tokens (user_id, token) VALUES (?, ?)',
       [user.id, token]
     );
 
-    // 6. Log successful login
     logger.info(JSON.stringify({
       timestamp: new Date().toISOString(),
       userId: user.id,
@@ -74,7 +68,6 @@ export async function login(req, res) {
       ip
     }));
 
-    // 7. Return token to client
     return res.json({
       message: 'Login successful',
       token,
@@ -100,7 +93,6 @@ export async function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];
   const ip = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress;
 
-  // 1. Check Authorization header exists
   if (!authHeader) {
     logger.warn(JSON.stringify({
       timestamp: new Date().toISOString(),
@@ -113,7 +105,6 @@ export async function authenticateToken(req, res, next) {
     });
   }
 
-  // 2. Parse Bearer token format
   const parts = authHeader.split(' ');
   if (parts.length !== 2 || parts[0] !== 'Bearer') {
     logger.warn(JSON.stringify({
@@ -130,10 +121,8 @@ export async function authenticateToken(req, res, next) {
   const token = parts[1];
 
   try {
-    // 3. Verify JWT signature and expiration
     const payload = jwt.verify(token, JWT_SECRET);
 
-    // 4. Check token exists in database
     const [rows] = await db.execute(
       'SELECT user_id FROM user_tokens WHERE user_id = ? AND token = ?',
       [payload.userId, token]
@@ -153,7 +142,6 @@ export async function authenticateToken(req, res, next) {
       });
     }
 
-    // 5. Attach user info to request
     req.user = {
       id: payload.userId,
       email: payload.email
@@ -172,7 +160,6 @@ export async function authenticateToken(req, res, next) {
   } catch (error) {
     const timestamp = new Date().toISOString();
 
-    // 6. Handle JWT errors
     if (error.name === 'TokenExpiredError') {
       logger.warn(JSON.stringify({
         timestamp,
@@ -198,7 +185,6 @@ export async function authenticateToken(req, res, next) {
       });
     }
 
-    // 7. Handle unexpected errors
     logger.error(JSON.stringify({
       timestamp,
       action: 'auth_error',

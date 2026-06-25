@@ -54,9 +54,23 @@ This is a full-stack Dockerized application built for the SRE home test assignme
 
 ## Quick Start
 
-### First-time Setup (Optional but Recommended)
+### First-time Setup
 
-Pre-pull all Docker images to ensure first-run success (avoids network issues):
+1. **Configure secrets** - Copy and update `.env` file
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and change the default passwords and secrets:
+
+```bash
+MYSQL_ROOT_PASSWORD=your-secure-password
+JWT_SECRET=your-jwt-secret-key
+DB_PASSWORD=your-db-password
+```
+
+2. **Pre-pull Docker images** (optional, ensures first-run success)
 
 ```bash
 ./pull-images.sh
@@ -363,6 +377,25 @@ CREATE TABLE items (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 ```
+
+## Security Configuration
+
+### Environment Variables and Secrets
+
+All sensitive configuration is stored in `.env` file (excluded from git):
+
+- `MYSQL_ROOT_PASSWORD` - Database root password
+- `JWT_SECRET` - JWT signing secret
+- `DB_PASSWORD` - Application database password
+
+**Never commit `.env` file to git.** Use `.env.example` as a template:
+
+```bash
+cp .env.example .env
+# Then edit .env with your secure values
+```
+
+The `.env` file is automatically excluded via `.gitignore`.
 
 ## Security Notes
 
