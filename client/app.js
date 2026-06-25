@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:4000';
+const API_BASE = `http://${window.location.hostname}:4000`;
 
 function showMessage(text) {
   document.getElementById('message').textContent = text;
