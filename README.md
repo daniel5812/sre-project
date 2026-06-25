@@ -54,6 +54,14 @@ This is a full-stack Dockerized application built for the SRE home test assignme
 
 ## Quick Start
 
+### First-time Setup (Optional but Recommended)
+
+Pre-pull all Docker images to ensure first-run success (avoids network issues):
+
+```bash
+./pull-images.sh
+```
+
 ### Run Everything with Docker Compose
 
 ```bash
@@ -94,13 +102,15 @@ curl http://localhost:4000/health
 ## API Endpoints
 
 ### Login
+
 ```bash
 curl -X POST http://localhost:4000/login \
   -H "Content-Type: application/json" \
   -d '{"email":"admin@example.com","password":"admin123"}'
 ```
 
-Returns:
+**Returns:**
+
 ```json
 {
   "message": "Login successful",
@@ -110,6 +120,7 @@ Returns:
 ```
 
 ### Get Current User
+
 ```bash
 TOKEN=<token>
 
@@ -118,6 +129,7 @@ curl http://localhost:4000/me \
 ```
 
 ### Create Item
+
 ```bash
 curl -X POST http://localhost:4000/items \
   -H "Content-Type: application/json" \
@@ -126,12 +138,14 @@ curl -X POST http://localhost:4000/items \
 ```
 
 ### Get Items
+
 ```bash
 curl http://localhost:4000/items \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 ### Update Item
+
 ```bash
 curl -X PUT http://localhost:4000/items/1 \
   -H "Content-Type: application/json" \
@@ -140,6 +154,7 @@ curl -X PUT http://localhost:4000/items/1 \
 ```
 
 ### Delete Item
+
 ```bash
 curl -X DELETE http://localhost:4000/items/1 \
   -H "Authorization: Bearer $TOKEN"
